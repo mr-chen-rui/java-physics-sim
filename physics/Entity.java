@@ -48,6 +48,7 @@ public class Entity {
     public void applyForce(double time){
         if (time != 0){
             velocity = velocity.add(this.force.divide(this.mass).multiply(time)); // F=MA so A = F/M
+            // velocity = velocity.normalized().multiply(Math.min(velocity.length(), 100));
             position = position.add(velocity);
         }
         this.force = new Vector2(0, 0);

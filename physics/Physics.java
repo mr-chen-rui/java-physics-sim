@@ -3,7 +3,7 @@ import java.util.*;
 public class Physics {
     private List<Entity> entities = new ArrayList<>();
     private List<StaticWall> walls = new ArrayList<>();
-    private Vector2 gravity = new Vector2(0, -9.81);
+    private Vector2 gravity = new Vector2(0, 9.81);
 
     public void addEntity(Entity e){
         this.entities.add(e);
@@ -31,7 +31,7 @@ public class Physics {
 
     public void physicsStep(double delta){
         for (Entity entity : entities) {
-            entity.addForce(gravity);
+            entity.addForce(gravity.multiply(100));
             for (Entity e : entities){
                 if (entity == e){
                     continue;

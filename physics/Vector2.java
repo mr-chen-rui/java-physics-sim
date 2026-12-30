@@ -31,6 +31,10 @@ public class Vector2 {
         this.y = this.y / l;
         return this;
     }
+    public Vector2 normalized(){
+        double l = this.length();
+        return this.divide(l);
+    }
     public double length(){
         return Math.sqrt(Math.pow(this.x,2)+ Math.pow(this.y,2));
     }

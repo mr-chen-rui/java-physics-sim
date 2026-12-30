@@ -46,16 +46,19 @@ public class GamePanel extends JPanel implements Runnable{
     public void run(){
 
 
-        double drawInterval = 1000000000/FPS;
+        double drawInterval = 1000000000d/FPS;
         double nextDrawTime = System.nanoTime() + drawInterval;
         double delta = 0;
 
         while (gameThread != null){
             try {
-                delta = nextDrawTime-System.nanoTime();
-                delta = delta/1000000000d;
+                delta = System.nanoTime()-nextDrawTime;
+                delta = delta/1000000d;
                 if (delta < 0){
                     delta = 0;
+                }
+                if (delta > 0.05){
+                    delta = 0.05;
                 }
                 Thread.sleep((long)delta);
 
@@ -125,8 +128,6 @@ public class GamePanel extends JPanel implements Runnable{
                 }
             }
         }
-        
-
-        g2.dispose(); // Gets rid of g2 and frees some memory.
+        java.awt.Toolkit.getDefaultToolkit().sync();
     }
 }
